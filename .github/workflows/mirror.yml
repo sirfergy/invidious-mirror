@@ -8,10 +8,11 @@ on:
 concurrency:
   group: mirror
   cancel-in-progress: false
+  queue: max
 
 jobs:
   mirror:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, ARM64, linux-container]
     env:
       SRC_NS: quay.io/invidious
       DST_NS: docker.io/sirfergy
